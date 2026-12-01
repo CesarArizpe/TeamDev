@@ -8,13 +8,18 @@ import javafx.scene.shape.Rectangle;
 public class ChessBoard {
     private GridSpace [][] board;
     private Piece activePiece;
+    private Piece pieceToReplace;
     private boolean turnWhite;
     private boolean turnBased;
+    private boolean promotionWhite;
+    private boolean promotionBlack;
 
     public ChessBoard(int originalXPos, int ypos){
         this.board = new GridSpace[8][8];
         this.turnWhite = true;
         this.turnBased = true;
+        this.promotionWhite = false;
+        this.promotionBlack = false;
 
         boolean whiteSpace = true;
         int xpos = originalXPos;
@@ -31,16 +36,23 @@ public class ChessBoard {
             xpos = originalXPos;
         }
         this.activePiece = null;
+        this.pieceToReplace = null;
     }
 
     public GridSpace[][] getBoard() { return this.board; }
     public Piece getActivePiece() { return this.activePiece; }
+    public Piece getPieceToReplace() { return this.pieceToReplace; }
     public boolean isTurnWhite() { return this.turnWhite; }
     public boolean isTurnBased() { return this.turnBased; }
-
+    public boolean getIsPromotionWhite() { return this.promotionWhite; }
+    public boolean getIsPromotionBlack() { return this.promotionBlack; }
+    
     public void setActivePiece(Piece piece) { this.activePiece = piece;}
+    public void resetPieceToReplace() { this.activePiece = null;}
     public void toggleTurnWhite() { this.turnWhite = !this.turnWhite; }
     public void toggleTurnBased() { this.turnBased = !this.turnBased; }
+    public void setIsPromotionWhite(boolean promotion) { this.promotionWhite = promotion; }
+    public void setIsPromotionBlack(boolean promotion) { this.promotionBlack = promotion; }
 
     public void addPiece(int gridX, int gridY, Piece piece){
         GridSpace currentSpace = this.board[gridY][gridX];
@@ -63,6 +75,22 @@ public class ChessBoard {
         piece.setGridSpace(newSpace);
         newSpace.setCurrentPiece(piece);
 
+        if(piece.getFinalSpritePath().contains("Pawn")){
+            if(piece.getFinalSpritePath().contains("w_")){
+                if(piece.getGridY() == 0)
+                    System.out.println("PROMOTION DETECTED");
+                    this.promotionWhite = true;
+                    this.pieceToReplace = piece;
+                }else{
+                    if(piece.getGridY() == 7){
+                        System.out.println("PROMOTION DETECTED");
+                        System.out.println("BLACK PROMOTION");
+                        this.promotionBlack = true;
+                        this.pieceToReplace = piece;
+                }
+            }
+        }
+
         // this.board[newSpace.getGridY()][newSpace.getGridX()].setCurrentPiece(piece);
         this.activePiece = null;
     }
@@ -79,6 +107,21 @@ public class ChessBoard {
         piece.setGridSpace(capture.getGridSpace());
         System.out.println("PIECE THAT CAPTURED - " + piece);
         System.out.println("X: " + piece.getGridX() + "Y: " + piece.getGridY());
+
+         if(piece.getFinalSpritePath().contains("Pawn")){
+            if(piece.getFinalSpritePath().contains("w_")){
+                if(piece.getGridY() == 0)
+                    System.out.println("PROMOTION DETECTED");
+                    this.promotionWhite = true;
+                    this.pieceToReplace = piece;
+                }else{
+                    if(piece.getGridY() == 7){
+                        System.out.println("PROMOTION DETECTED");
+                        this.promotionBlack = true;
+                        this.pieceToReplace = piece;
+                }
+            }
+        }
 
         this.activePiece = null;
         // capture = null;

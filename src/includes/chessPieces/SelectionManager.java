@@ -23,8 +23,19 @@ public class SelectionManager{
     private Map<String, SelectionGenerator> whiteSelectionGenerators;
     private Map<String, SelectionGenerator> blackSelectionGenerators;
 
+    private Rectangle whiteSelectionRect; 
+    private Rectangle blackSelectionRect; 
+
+
+    private Map<String, SelectionGenerator> whitePromotionGenerators;
+    private Map<String, SelectionGenerator> blackPromotionGenerators;
+    private Rectangle whitePromotionRect;
+    private Rectangle blackPromotionRect;
+
+
     private Pane root;
     private Group overlay;
+    
 
     public SelectionManager(ChessBoard chessBoard, Pane root) throws FileNotFoundException{
         this.imageHeight = this.imageWidth = 48;
@@ -47,8 +58,67 @@ public class SelectionManager{
         this.blackSelectionGenerators.put("Queen", new SelectionGenerator(572 + 48 * 4, 343, this.spritePath + "\\b_Queen.png"));
         this.blackSelectionGenerators.put("King", new SelectionGenerator(572 + 48 * 5, 343, this.spritePath + "\\b_King.png"));
         
-        // this.root.getChildren().add(this.whi)
+        this.whitePromotionGenerators = new HashMap<>();
+        this.whitePromotionGenerators.put("Pawn", new SelectionGenerator(20, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Pawn.png"));
+        this.whitePromotionGenerators.put("Knight", new SelectionGenerator(20 + 48, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Knight.png"));
+        this.whitePromotionGenerators.put("Bishop", new SelectionGenerator(20 + 48 * 2, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Bishop.png"));
+        this.whitePromotionGenerators.put("Rook", new SelectionGenerator(20 + 48 * 3, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Rook.png"));
+        this.whitePromotionGenerators.put("Queen", new SelectionGenerator(20 + 48 * 4, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Queen.png"));
+        //
+        this.blackPromotionGenerators = new HashMap<>();
+        this.blackPromotionGenerators.put("Pawn", new SelectionGenerator(20, 850 / 2 + 256 + 10, this.spritePath + "\\b_Pawn.png"));
+        this.blackPromotionGenerators.put("Knight", new SelectionGenerator(20 + 48, 850 / 2 + 256 + 10, this.spritePath + "\\b_Knight.png"));
+        this.blackPromotionGenerators.put("Bishop", new SelectionGenerator(20 + 48 * 2, 850 / 2 + 256 + 10, this.spritePath + "\\b_Bishop.png"));
+        this.blackPromotionGenerators.put("Rook", new SelectionGenerator(20 + 48 * 3, 850 / 2 + 256 + 10, this.spritePath + "\\b_Rook.png"));
+        this.blackPromotionGenerators.put("Queen", new SelectionGenerator(20 + 48 * 4, 850 / 2 + 256 + 10, this.spritePath + "\\b_Queen.png"));
+
+        this.whitePromotionRect = new Rectangle(20, 850 / 2 - 256 - 48 - 10, 240, 48);
+        this.whitePromotionRect.setFill(Color.rgb(70, 70, 70));
+        // root.getChildren().add(whitePromotionRect);
+
+        this.blackPromotionRect = new Rectangle(20, 850 / 2 + 256 + 10, 240, 48);
+        this.blackPromotionRect.setFill(Color.rgb(70, 70, 70));
+
+        this.root.getChildren().add(this.whitePromotionRect);
+        this.root.getChildren().add(this.blackPromotionRect);
+
+        this.whitePromotionRect.setVisible(false);
+        this.whitePromotionRect.setMouseTransparent(true);
+        
+        this.blackPromotionRect.setVisible(false);
+        this.blackPromotionRect.setMouseTransparent(true);
+
+         for(String key : this.whitePromotionGenerators.keySet()){
+            SelectionGenerator currentPromotion = this.whitePromotionGenerators.get(key);
+
+            this.overlay.getChildren().add(currentPromotion.getHitbox());
+            this.overlay.getChildren().add(currentPromotion.getImageView());
+
+            currentPromotion.getHitbox().setVisible(false);
+            currentPromotion.getHitbox().setMouseTransparent(true);
+            currentPromotion.getImageView().setVisible(false);
+            currentPromotion.getImageView().setMouseTransparent(true);
+            
+            
+        }
+        
+        for(String key : this.blackPromotionGenerators.keySet()){
+            SelectionGenerator currentPromotion = this.blackPromotionGenerators.get(key);
+            
+            this.overlay.getChildren().add(currentPromotion.getHitbox());
+            this.overlay.getChildren().add(currentPromotion.getImageView());
+            
+            currentPromotion.getHitbox().setVisible(false);
+            currentPromotion.getHitbox().setMouseTransparent(true);
+            currentPromotion.getImageView().setVisible(false);
+            currentPromotion.getImageView().setMouseTransparent(true);
+
+
+         }
+
+       
         setupAllDragHandlers(chessBoard);
+        setupAllClickHandlers(chessBoard);
     }
 
     public int getImageHeight() { return this.imageHeight; }
@@ -162,6 +232,111 @@ public class SelectionManager{
         // chessBoard.checkOverlappingArea(this.whiteSelectionGenerators.getHitbox());
     }
 
+     protected void setupAllClickHandlers(ChessBoard chessBoard){
+        setupWhiteClickHandlers(chessBoard);
+        setupBlackClickHandlers(chessBoard);
+    }
+
+    protected void setupWhiteClickHandlers(ChessBoard chessBoard){
+        for(String key : this.whitePromotionGenerators.keySet()){
+            SelectionGenerator currentPromotion = this.whitePromotionGenerators.get(key);
+
+            // this.overlay.getChildren().add(currentPromotion.getHitbox());
+            // this.overlay.getChildren().add(currentPromotion.getImageView());
+
+            currentPromotion.getHitbox().setVisible(false);
+            currentPromotion.getHitbox().setMouseTransparent(true);
+
+            currentPromotion.getHitbox().setOnMouseClicked(event -> {
+                handleGeneratorClick(currentPromotion, chessBoard);
+            });
+
+            currentPromotion.getImageView().setOnMouseClicked(event -> {
+                handleGeneratorClick(currentPromotion, chessBoard);
+            });
+
+
+        }    
+    }
+
+      protected void setupBlackClickHandlers(ChessBoard chessBoard){
+        for(String key : this.blackPromotionGenerators.keySet()){
+            SelectionGenerator currentPromotion = this.blackPromotionGenerators.get(key);
+
+            // this.overlay.getChildren().add(currentPromotion.getHitbox());
+            // this.overlay.getChildren().add(currentPromotion.getImageView());
+
+            currentPromotion.getHitbox().setVisible(false);
+            currentPromotion.getHitbox().setMouseTransparent(true);
+
+            currentPromotion.getHitbox().setOnMouseClicked(event -> {
+                handleGeneratorClick(currentPromotion, chessBoard);
+            });
+            
+            currentPromotion.getImageView().setOnMouseClicked(event -> {
+                handleGeneratorClick(currentPromotion, chessBoard);
+            });
+        }    
+    }
+
+    protected void handleGeneratorClick(SelectionGenerator generator, ChessBoard chessBoard){
+
+        GridSpace currentSpace = chessBoard.getPieceToReplace().getGridSpace();
+        System.out.println("GENERATOR CLICKDE");
+
+        currentSpace.setCurrentPiece(null);
+
+        // System.out.println("CURRENT PIECE: " + currentSpace.getCurrentPiece().toString());
+
+        chessBoard.getBoard()[chessBoard.getPieceToReplace().getGridY()][chessBoard.getPieceToReplace().getGridX()].setCurrentPiece(null);
+
+        Pane parent = (Pane) chessBoard.getPieceToReplace().getHitbox().getParent();
+
+        parent.getChildren().removeAll(
+            chessBoard.getPieceToReplace().getHitbox(),
+            chessBoard.getPieceToReplace().getImageView()
+        );
+
+        chessBoard.getPieceToReplace().getHitbox().setVisible(false);
+        chessBoard.getPieceToReplace().getHitbox().setMouseTransparent(true);
+        chessBoard.setIsPromotionWhite(false);
+        chessBoard.setIsPromotionBlack(false);
+        chessBoard.resetPieceToReplace();
+
+        try{
+            generateChessboardPiece(generator, chessBoard, currentSpace);
+        }catch(FileNotFoundException e){
+            System.out.println("ERROR" + e.toString());
+        }
+
+        for(String key : this.whitePromotionGenerators.keySet()){
+            SelectionGenerator currentPromotion = this.whitePromotionGenerators.get(key);
+            currentPromotion.getHitbox().setVisible(false);
+            currentPromotion.getHitbox().setMouseTransparent(true);
+            currentPromotion.getImageView().setVisible(false);
+            currentPromotion.getImageView().setMouseTransparent(true);
+        }
+        
+        for(String key : this.blackPromotionGenerators.keySet()){
+            SelectionGenerator currentPromotion = this.blackPromotionGenerators.get(key);
+            
+            currentPromotion.getHitbox().setVisible(false);
+            currentPromotion.getHitbox().setMouseTransparent(true);
+            currentPromotion.getImageView().setVisible(false);
+            currentPromotion.getImageView().setMouseTransparent(true);
+         }
+
+
+        this.whitePromotionRect.setVisible(false);
+        this.whitePromotionRect.setMouseTransparent(true);
+        
+        this.blackPromotionRect.setVisible(false);
+        this.blackPromotionRect.setMouseTransparent(true);
+    }
+    
+  
+
+
 
 
     public void addPiece(
@@ -187,7 +362,9 @@ public class SelectionManager{
 
     }
 
-    public static void handlePieceClick(ChessBoard chessBoard, MouseEvent event, Piece piece){
+    public void handlePieceClick(ChessBoard chessBoard, MouseEvent event, Piece piece){
+
+        if(chessBoard.getIsPromotionWhite() || chessBoard.getIsPromotionBlack()) return;
 
         if(chessBoard.getActivePiece() != null && inAvailableMoves(chessBoard.getActivePiece().getAvailableMoves(chessBoard), piece)){
             System.out.println("IMPLEMENT CAPTURE");
@@ -227,29 +404,48 @@ public class SelectionManager{
             }
 
         }
-        if(piece.getIsDragging()) {
-            chessBoard.toggleActiveSpaces();
-            chessBoard.setActivePiece(null);
-            piece.setIsDragging(false);
 
-            GridSpace space = chessBoard.getClosestMove(piece.getAvailableMoves(chessBoard), piece.getHitbox());
-            if(space != null){
-                chessBoard.movePiece(piece.getGridSpace(), space, piece);
-            }else {
-                piece.setXPos(piece.getGridSpace().getPieceXPos());
-                piece.setYPos(piece.getGridSpace().getPieceYPos());
-            }
+        if(chessBoard.getIsPromotionWhite()){
+            System.out.println("SETTING VISIBLE");
+            whitePromotionRect.setVisible(true);
+            whitePromotionRect.setMouseTransparent(false);
 
+            for(String key : this.whitePromotionGenerators.keySet()){
+                SelectionGenerator currentPromotion = this.whitePromotionGenerators.get(key);
+
+                currentPromotion.getHitbox().setVisible(true);
+                currentPromotion.getHitbox().setMouseTransparent(false);
+                currentPromotion.getImageView().setVisible(true);
+                currentPromotion.getImageView().setMouseTransparent(false);
         }
+
+        if(chessBoard.getIsPromotionBlack()){
+            System.out.println("SETTING VISIBLE");
+            blackPromotionRect.setVisible(true);
+            blackPromotionRect.setMouseTransparent(false);
+
+            for(String key : this.blackPromotionGenerators.keySet()){
+                SelectionGenerator currentPromotion = this.blackPromotionGenerators.get(key);
+
+                currentPromotion.getHitbox().setVisible(true);
+                currentPromotion.getHitbox().setMouseTransparent(false);
+                currentPromotion.getImageView().setVisible(true);
+                currentPromotion.getImageView().setMouseTransparent(false);
+            }
+        }
+    }
+       
         System.out.println("ACTIVE PIECE - " + chessBoard.getActivePiece() == null? "NULL" : chessBoard.getActivePiece());
         chessBoard.spacesWithPieces();
 
 
             // event.consume();
-        }
+    }
         
-        public static void handleHoverRectClick(ChessBoard chessBoard, MouseEvent event, Piece piece, GridSpace gridSpace){
-            System.out.println("clicked hover rect");
+    public void handleHoverRectClick(ChessBoard chessBoard, MouseEvent event, Piece piece, GridSpace gridSpace){
+        System.out.println("clicked hover rect");
+
+        if(chessBoard.getIsPromotionWhite() || chessBoard.getIsPromotionBlack()) return;
 
         if(chessBoard.isTurnBased()){
             if(isCorrectColorTurn(chessBoard.getActivePiece(), chessBoard.isTurnWhite())){
@@ -273,6 +469,38 @@ public class SelectionManager{
                 chessBoard.setActivePiece(piece);
                 chessBoard.toggleActiveSpaces();
                 chessBoard.toggleAvailableSpaces(piece.getAvailableMoves(chessBoard));
+            }
+        }
+
+        if(chessBoard.getIsPromotionWhite()){
+            System.out.println("SETTING VISIBLE");
+            whitePromotionRect.setVisible(true);
+            whitePromotionRect.setMouseTransparent(false);
+
+            for(String key : this.whitePromotionGenerators.keySet()){
+                SelectionGenerator currentPromotion = this.whitePromotionGenerators.get(key);
+
+                currentPromotion.getHitbox().setVisible(true);
+                currentPromotion.getHitbox().setMouseTransparent(false);
+                currentPromotion.getImageView().setVisible(true);
+                currentPromotion.getImageView().setMouseTransparent(false);
+            }
+
+
+        }
+
+        if(chessBoard.getIsPromotionBlack()){
+            System.out.println("SETTING VISIBLE");
+            blackPromotionRect.setVisible(true);
+            blackPromotionRect.setMouseTransparent(false);
+
+            for(String key : this.blackPromotionGenerators.keySet()){
+                SelectionGenerator currentPromotion = this.blackPromotionGenerators.get(key);
+
+                currentPromotion.getHitbox().setVisible(true);
+                currentPromotion.getHitbox().setMouseTransparent(false);
+                currentPromotion.getImageView().setVisible(true);
+                currentPromotion.getImageView().setMouseTransparent(false);
             }
         }
     }
