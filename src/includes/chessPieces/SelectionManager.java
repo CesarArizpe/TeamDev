@@ -59,24 +59,22 @@ public class SelectionManager{
         this.blackSelectionGenerators.put("King", new SelectionGenerator(572 + 48 * 5, 343, this.spritePath + "\\b_King.png"));
         
         this.whitePromotionGenerators = new HashMap<>();
-        this.whitePromotionGenerators.put("Pawn", new SelectionGenerator(20, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Pawn.png"));
-        this.whitePromotionGenerators.put("Knight", new SelectionGenerator(20 + 48, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Knight.png"));
-        this.whitePromotionGenerators.put("Bishop", new SelectionGenerator(20 + 48 * 2, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Bishop.png"));
-        this.whitePromotionGenerators.put("Rook", new SelectionGenerator(20 + 48 * 3, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Rook.png"));
-        this.whitePromotionGenerators.put("Queen", new SelectionGenerator(20 + 48 * 4, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Queen.png"));
+        this.whitePromotionGenerators.put("Knight", new SelectionGenerator(20, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Knight.png"));
+        this.whitePromotionGenerators.put("Bishop", new SelectionGenerator(20 + 48, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Bishop.png"));
+        this.whitePromotionGenerators.put("Rook", new SelectionGenerator(20 + 48 * 2, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Rook.png"));
+        this.whitePromotionGenerators.put("Queen", new SelectionGenerator(20 + 48 * 3, 850 / 2 - 256 - 48 - 10, this.spritePath + "\\w_Queen.png"));
         //
         this.blackPromotionGenerators = new HashMap<>();
-        this.blackPromotionGenerators.put("Pawn", new SelectionGenerator(20, 850 / 2 + 256 + 10, this.spritePath + "\\b_Pawn.png"));
-        this.blackPromotionGenerators.put("Knight", new SelectionGenerator(20 + 48, 850 / 2 + 256 + 10, this.spritePath + "\\b_Knight.png"));
-        this.blackPromotionGenerators.put("Bishop", new SelectionGenerator(20 + 48 * 2, 850 / 2 + 256 + 10, this.spritePath + "\\b_Bishop.png"));
-        this.blackPromotionGenerators.put("Rook", new SelectionGenerator(20 + 48 * 3, 850 / 2 + 256 + 10, this.spritePath + "\\b_Rook.png"));
-        this.blackPromotionGenerators.put("Queen", new SelectionGenerator(20 + 48 * 4, 850 / 2 + 256 + 10, this.spritePath + "\\b_Queen.png"));
+        this.blackPromotionGenerators.put("Knight", new SelectionGenerator(20, 850 / 2 + 256 + 10, this.spritePath + "\\b_Knight.png"));
+        this.blackPromotionGenerators.put("Bishop", new SelectionGenerator(20 + 48, 850 / 2 + 256 + 10, this.spritePath + "\\b_Bishop.png"));
+        this.blackPromotionGenerators.put("Rook", new SelectionGenerator(20 + 48 * 2, 850 / 2 + 256 + 10, this.spritePath + "\\b_Rook.png"));
+        this.blackPromotionGenerators.put("Queen", new SelectionGenerator(20 + 48 * 3, 850 / 2 + 256 + 10, this.spritePath + "\\b_Queen.png"));
 
-        this.whitePromotionRect = new Rectangle(20, 850 / 2 - 256 - 48 - 10, 240, 48);
+        this.whitePromotionRect = new Rectangle(20, 850 / 2 - 256 - 48 - 10, 192, 48);
         this.whitePromotionRect.setFill(Color.rgb(70, 70, 70));
         // root.getChildren().add(whitePromotionRect);
 
-        this.blackPromotionRect = new Rectangle(20, 850 / 2 + 256 + 10, 240, 48);
+        this.blackPromotionRect = new Rectangle(20, 850 / 2 + 256 + 10, 192, 48);
         this.blackPromotionRect.setFill(Color.rgb(70, 70, 70));
 
         this.root.getChildren().add(this.whitePromotionRect);
@@ -372,6 +370,43 @@ public class SelectionManager{
             chessBoard.spacesWithPieces();
             chessBoard.toggleActiveSpaces();
             if(chessBoard.isTurnBased()) chessBoard.toggleTurnWhite();
+            System.out.println("White promotion: " + chessBoard.getIsPromotionWhite());
+            System.out.println("Black promotion: " + chessBoard.getIsPromotionBlack());
+            if (chessBoard.getIsPromotionWhite()) {
+                System.out.println("SETTING WHITE PROMOTION VISIBLE");
+
+                whitePromotionRect.setVisible(true);
+                whitePromotionRect.setMouseTransparent(false);
+
+                for (String key : this.whitePromotionGenerators.keySet()) {
+                    SelectionGenerator currentPromotion =
+                        this.whitePromotionGenerators.get(key);
+
+                    currentPromotion.getHitbox().setVisible(true);
+                    currentPromotion.getHitbox().setMouseTransparent(false);
+
+                    currentPromotion.getImageView().setVisible(true);
+                    currentPromotion.getImageView().setMouseTransparent(false);
+                }
+            }
+
+            if (chessBoard.getIsPromotionBlack()) {
+                System.out.println("SETTING BLACK PROMOTION VISIBLE");
+
+                blackPromotionRect.setVisible(true);
+                blackPromotionRect.setMouseTransparent(false);
+
+                for (String key : this.blackPromotionGenerators.keySet()) {
+                    SelectionGenerator currentPromotion =
+                        this.blackPromotionGenerators.get(key);
+
+                    currentPromotion.getHitbox().setVisible(true);
+                    currentPromotion.getHitbox().setMouseTransparent(false);
+
+                    currentPromotion.getImageView().setVisible(true);
+                    currentPromotion.getImageView().setMouseTransparent(false);
+                }
+            }
             return;
         }
 
@@ -404,36 +439,9 @@ public class SelectionManager{
             }
 
         }
-
-        if(chessBoard.getIsPromotionWhite()){
-            System.out.println("SETTING VISIBLE");
-            whitePromotionRect.setVisible(true);
-            whitePromotionRect.setMouseTransparent(false);
-
-            for(String key : this.whitePromotionGenerators.keySet()){
-                SelectionGenerator currentPromotion = this.whitePromotionGenerators.get(key);
-
-                currentPromotion.getHitbox().setVisible(true);
-                currentPromotion.getHitbox().setMouseTransparent(false);
-                currentPromotion.getImageView().setVisible(true);
-                currentPromotion.getImageView().setMouseTransparent(false);
-        }
-
-        if(chessBoard.getIsPromotionBlack()){
-            System.out.println("SETTING VISIBLE");
-            blackPromotionRect.setVisible(true);
-            blackPromotionRect.setMouseTransparent(false);
-
-            for(String key : this.blackPromotionGenerators.keySet()){
-                SelectionGenerator currentPromotion = this.blackPromotionGenerators.get(key);
-
-                currentPromotion.getHitbox().setVisible(true);
-                currentPromotion.getHitbox().setMouseTransparent(false);
-                currentPromotion.getImageView().setVisible(true);
-                currentPromotion.getImageView().setMouseTransparent(false);
-            }
-        }
-    }
+        
+        
+    
        
         System.out.println("ACTIVE PIECE - " + chessBoard.getActivePiece() == null? "NULL" : chessBoard.getActivePiece());
         chessBoard.spacesWithPieces();
@@ -582,7 +590,7 @@ public class SelectionManager{
             if(currentsSelectionGenerator.getSpritePath().contains("Queen")){
                 addPiece(chessBoard, new WhiteQueen(), space.getGridX(), space.getGridY(), this.root);
             }
-            if(currentsSelectionGenerator.getSpritePath().contains("King")){
+            if(currentsSelectionGenerator.getSpritePath().contains("King") && chessBoard.getWhiteKing() == null){
                 addPiece(chessBoard, new WhiteKing(), space.getGridX(), space.getGridY(), this.root);
             }
         }else{
@@ -601,7 +609,7 @@ public class SelectionManager{
             if(currentsSelectionGenerator.getSpritePath().contains("Queen")){
                 addPiece(chessBoard, new BlackQueen(), space.getGridX(), space.getGridY(), this.root);
             }
-            if(currentsSelectionGenerator.getSpritePath().contains("King")){
+            if(currentsSelectionGenerator.getSpritePath().contains("King") && chessBoard.getBlackKing() == null){
                 addPiece(chessBoard, new BlackKing(), space.getGridX(), space.getGridY(), this.root);
             }
         }

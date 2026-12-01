@@ -14,12 +14,18 @@ public class ChessBoard {
     private boolean promotionWhite;
     private boolean promotionBlack;
 
+    private Piece whiteKing;
+    private Piece blackKing;
+
     public ChessBoard(int originalXPos, int ypos){
         this.board = new GridSpace[8][8];
         this.turnWhite = true;
         this.turnBased = true;
         this.promotionWhite = false;
         this.promotionBlack = false;
+
+        this.whiteKing = null;
+        this.blackKing = null;
 
         boolean whiteSpace = true;
         int xpos = originalXPos;
@@ -46,6 +52,9 @@ public class ChessBoard {
     public boolean isTurnBased() { return this.turnBased; }
     public boolean getIsPromotionWhite() { return this.promotionWhite; }
     public boolean getIsPromotionBlack() { return this.promotionBlack; }
+
+    public Piece getWhiteKing() { return this.whiteKing; }
+    public Piece getBlackKing() { return this.blackKing; }
     
     public void setActivePiece(Piece piece) { this.activePiece = piece;}
     public void resetPieceToReplace() { this.activePiece = null;}
@@ -64,6 +73,19 @@ public class ChessBoard {
         currentSpace.setCurrentPiece(piece);
         
         this.board[gridY][gridX].setCurrentPiece(piece);
+
+        if(piece.getFinalSpritePath().contains("King")){
+            System.out.println("KING ADDED");
+
+            if(piece.getFinalSpritePath().contains("w_")){
+                System.out.println("WHITE KING SET");
+                this.whiteKing = piece;
+            }else{
+                System.out.println("BLACK KING SET");
+                this.blackKing = piece;
+            }
+        }
+
     }
 
     public void movePiece(GridSpace oldSpace, GridSpace newSpace, Piece piece){
@@ -75,18 +97,23 @@ public class ChessBoard {
         piece.setGridSpace(newSpace);
         newSpace.setCurrentPiece(piece);
 
-        if(piece.getFinalSpritePath().contains("Pawn")){
-            if(piece.getFinalSpritePath().contains("w_")){
-                if(piece.getGridY() == 0)
+        if (piece.getFinalSpritePath().contains("Pawn")) {
+            if (piece.getFinalSpritePath().contains("w_")) {
+
+                System.out.println(piece.getGridY() == 0);
+
+                if (piece.getGridY() == 0) {
                     System.out.println("PROMOTION DETECTED");
                     this.promotionWhite = true;
                     this.pieceToReplace = piece;
-                }else{
-                    if(piece.getGridY() == 7){
-                        System.out.println("PROMOTION DETECTED");
-                        System.out.println("BLACK PROMOTION");
-                        this.promotionBlack = true;
-                        this.pieceToReplace = piece;
+                }
+
+            } else {
+                if (piece.getGridY() == 7) {
+                    System.out.println("PROMOTION DETECTED");
+                    System.out.println("BLACK PROMOTION");
+                    this.promotionBlack = true;
+                    this.pieceToReplace = piece;
                 }
             }
         }
@@ -108,17 +135,23 @@ public class ChessBoard {
         System.out.println("PIECE THAT CAPTURED - " + piece);
         System.out.println("X: " + piece.getGridX() + "Y: " + piece.getGridY());
 
-         if(piece.getFinalSpritePath().contains("Pawn")){
-            if(piece.getFinalSpritePath().contains("w_")){
-                if(piece.getGridY() == 0)
+        if (piece.getFinalSpritePath().contains("Pawn")) {
+            if (piece.getFinalSpritePath().contains("w_")) {
+
+                System.out.println(piece.getGridY() == 0);
+
+                if (piece.getGridY() == 0) {
                     System.out.println("PROMOTION DETECTED");
                     this.promotionWhite = true;
                     this.pieceToReplace = piece;
-                }else{
-                    if(piece.getGridY() == 7){
-                        System.out.println("PROMOTION DETECTED");
-                        this.promotionBlack = true;
-                        this.pieceToReplace = piece;
+                }
+
+            } else {
+                if (piece.getGridY() == 7) {
+                    System.out.println("PROMOTION DETECTED");
+                    System.out.println("BLACK PROMOTION");
+                    this.promotionBlack = true;
+                    this.pieceToReplace = piece;
                 }
             }
         }

@@ -19,5 +19,12 @@ public class BlackKing extends King {
             && super.isWhitePiece(currentSpace)) return true;
         return false;
     }
+
+    public void detectCheck(ChessBoard chessBoard){
+
+    }
+    public void detectCheckMate(ChessBoard chessBoard){
+
+    }
     
 }

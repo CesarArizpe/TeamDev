@@ -6,9 +6,20 @@ import includes.chessBoard.ChessBoard;
 import includes.chessBoard.GridSpace;
 
 public abstract class King extends Piece {
+    private boolean isChecked;
+    private boolean isCheckMated;
+
     public King() throws FileNotFoundException{
         super();
+        this.isChecked = false;
+        this.isCheckMated = false;
     }
+
+    public boolean getIsChecked() { return this.isChecked; }
+    public boolean getIsCheckmated() { return this.isCheckMated; }
+
+    public void setIsChecked(boolean checked) { this.isChecked = checked; }
+    public void setIsCheckMated(boolean checkMated) { this.isCheckMated = checkMated; }
 
     @Override 
     public GridSpace[] getAvailableMoves(ChessBoard chessBoard){
@@ -155,4 +166,9 @@ public abstract class King extends Piece {
 
     @Override 
     public abstract boolean isValidMove(ChessBoard chessBoard, GridSpace currentSpace);
+
+    public abstract void detectCheck(ChessBoard chessBoard);
+    public abstract void detectCheckMate(ChessBoard chessBoard);
+
+    
 }
