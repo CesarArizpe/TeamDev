@@ -39,6 +39,24 @@ public class WhitePawn extends Pawn {
 
         return availableMoves;
     }
+
+    public GridSpace[] getAttackingMoves(ChessBoard chessboard){
+        GridSpace[] attackingMoves = new GridSpace[28];
+        int moveCounter = 0;
+      
+        if(super.getGridY() - 1 > -1 && super.getGridX() + 1 < 8){
+            attackingMoves[moveCounter] = chessboard.getBoard()[super.getGridY() - 1][super.getGridX() + 1];
+            chessboard.getBoard()[super.getGridY() + 1][super.getGridX() + 1].getHoverRect();
+
+            moveCounter += 1;
+        }
+        if(super.getGridY() - 1 > -1 && super.getGridX() - 1 > -1){
+            attackingMoves[moveCounter] = chessboard.getBoard()[super.getGridY() - 1][super.getGridX() - 1];
+            chessboard.getBoard()[super.getGridY() + 1][super.getGridX() + 1].getHoverRect();
+            moveCounter += 1;
+        }
+        return attackingMoves;
+    }
     
     @Override 
     public boolean isValidMove(ChessBoard chessBoard, GridSpace currentSpace){

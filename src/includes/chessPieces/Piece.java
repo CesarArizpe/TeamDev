@@ -52,7 +52,7 @@ public abstract class Piece {
     public GridSpace getGridSpace() { return this.currentGridSpace; }
     public boolean isWhite() { return this.isWhitePiece; }
     public String getSpritePath() { return this.spritePath; }
-     public String getFinalSpritePath() { return this.finalSpritePath; }
+    public String getFinalSpritePath() { return this.finalSpritePath; }
     public boolean getIsDragging() { return this.isDragging; }
 
     public void setIsDragging(boolean isDragging) { this.isDragging = isDragging; }
@@ -106,6 +106,7 @@ public abstract class Piece {
     }
 
     public abstract GridSpace[] getAvailableMoves(ChessBoard chessboard);
+    // public abstract GridSpace[] getAttackingMoves(ChessBoard chessBoard);
     public abstract boolean isValidMove(ChessBoard chessBoard, GridSpace currentSpace);
 
 }

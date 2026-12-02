@@ -35,9 +35,15 @@ public class SelectionManager{
 
     private Pane root;
     private Group overlay;
+    private final boolean testerMode;
     
 
-    public SelectionManager(ChessBoard chessBoard, Pane root) throws FileNotFoundException{
+    public SelectionManager(ChessBoard chessBoard, Pane root) throws FileNotFoundException {
+        this(chessBoard, root, true);
+    }
+
+    public SelectionManager(ChessBoard chessBoard, Pane root, boolean testerMode) throws FileNotFoundException{
+        this.testerMode = testerMode;
         this.imageHeight = this.imageWidth = 48;
         this.root = root;
         this.overlay = new Group();
@@ -115,7 +121,11 @@ public class SelectionManager{
          }
 
        
-        setupAllDragHandlers(chessBoard);
+        if (testerMode) setupAllDragHandlers(chessBoard);
+        else {
+            for (SelectionGenerator g : whiteSelectionGenerators.values()) { g.getHitbox().setVisible(false); g.getHitbox().setMouseTransparent(true); g.getImageView().setVisible(false); g.getImageView().setMouseTransparent(true); }
+            for (SelectionGenerator g : blackSelectionGenerators.values()) { g.getHitbox().setVisible(false); g.getHitbox().setMouseTransparent(true); g.getImageView().setVisible(false); g.getImageView().setMouseTransparent(true); }
+        }
         setupAllClickHandlers(chessBoard);
     }
 
@@ -330,6 +340,7 @@ public class SelectionManager{
         
         this.blackPromotionRect.setVisible(false);
         this.blackPromotionRect.setMouseTransparent(true);
+        chessBoard.refreshStatus();
     }
     
   
@@ -362,9 +373,10 @@ public class SelectionManager{
 
     public void handlePieceClick(ChessBoard chessBoard, MouseEvent event, Piece piece){
 
+        if (chessBoard.isRulesEnabled() && chessBoard.isGameOver()) return;
         if(chessBoard.getIsPromotionWhite() || chessBoard.getIsPromotionBlack()) return;
 
-        if(chessBoard.getActivePiece() != null && inAvailableMoves(chessBoard.getActivePiece().getAvailableMoves(chessBoard), piece)){
+        if(chessBoard.getActivePiece() != null && chessBoard.canMove(chessBoard.getActivePiece(), piece.getGridSpace())){
             System.out.println("IMPLEMENT CAPTURE");
             chessBoard.capturePiece(chessBoard.getActivePiece(), piece);
             chessBoard.spacesWithPieces();
@@ -416,12 +428,12 @@ public class SelectionManager{
                 chessBoard.toggleActiveSpaces();
                 chessBoard.setActivePiece(null);
             }else if((chessBoard.getActivePiece() == null || chessBoard.getActivePiece() != piece) && isCorrectColorTurn(piece, chessBoard.isTurnWhite())){
-                if(!piece.hasMoves(piece.getAvailableMoves(chessBoard))) return;
+                if(!piece.hasMoves(chessBoard.getAvailableMoves(piece))) return;
                 else{
                     chessBoard.setActivePiece(piece);
                     chessBoard.toggleActiveSpaces();
                     System.out.println("BEFORE METHOD GRID X:" + piece.getGridX() + " Y: " + piece.getGridY());
-                    chessBoard.toggleAvailableSpaces(piece.getAvailableMoves(chessBoard));
+                    chessBoard.toggleAvailableSpaces(chessBoard.getAvailableMoves(piece));
                 }
             }
         }else{
@@ -429,12 +441,12 @@ public class SelectionManager{
                 chessBoard.toggleActiveSpaces();
                 chessBoard.setActivePiece(null);
             }else if(chessBoard.getActivePiece() == null){
-                if(!piece.hasMoves(piece.getAvailableMoves(chessBoard))) return;
+                if(!piece.hasMoves(chessBoard.getAvailableMoves(piece))) return;
                 else{
                     chessBoard.setActivePiece(piece);
                     chessBoard.toggleActiveSpaces();
                     System.out.println("BEFORE METHOD GRID X:" + piece.getGridX() + " Y: " + piece.getGridY());
-                    chessBoard.toggleAvailableSpaces(piece.getAvailableMoves(chessBoard));
+                    chessBoard.toggleAvailableSpaces(chessBoard.getAvailableMoves(piece));
                 }
             }
 
@@ -452,10 +464,12 @@ public class SelectionManager{
         
     public void handleHoverRectClick(ChessBoard chessBoard, MouseEvent event, Piece piece, GridSpace gridSpace){
         System.out.println("clicked hover rect");
+        if (chessBoard.isRulesEnabled() && chessBoard.isGameOver()) return;
 
         if(chessBoard.getIsPromotionWhite() || chessBoard.getIsPromotionBlack()) return;
 
         if(chessBoard.isTurnBased()){
+            if(chessBoard.getActivePiece() == null || !chessBoard.canMove(chessBoard.getActivePiece(), gridSpace)) return;
             if(isCorrectColorTurn(chessBoard.getActivePiece(), chessBoard.isTurnWhite())){
                 chessBoard.movePiece(chessBoard.getActivePiece().getGridSpace(), gridSpace, chessBoard.getActivePiece());
                 chessBoard.toggleActiveSpaces();
@@ -476,7 +490,7 @@ public class SelectionManager{
             }else if(chessBoard.getActivePiece() == null || piece != chessBoard.getActivePiece()){
                 chessBoard.setActivePiece(piece);
                 chessBoard.toggleActiveSpaces();
-                chessBoard.toggleAvailableSpaces(piece.getAvailableMoves(chessBoard));
+                chessBoard.toggleAvailableSpaces(chessBoard.getAvailableMoves(piece));
             }
         }
 

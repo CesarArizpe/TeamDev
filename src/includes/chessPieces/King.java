@@ -1,6 +1,7 @@
 package includes.chessPieces;
 
 import java.io.FileNotFoundException;
+import java.util.LinkedList;
 
 import includes.chessBoard.ChessBoard;
 import includes.chessBoard.GridSpace;
@@ -8,22 +9,27 @@ import includes.chessBoard.GridSpace;
 public abstract class King extends Piece {
     private boolean isChecked;
     private boolean isCheckMated;
+    private LinkedList<Piece> checkingPieces;
 
     public King() throws FileNotFoundException{
         super();
         this.isChecked = false;
         this.isCheckMated = false;
+        this.checkingPieces = new LinkedList<>();
     }
 
     public boolean getIsChecked() { return this.isChecked; }
     public boolean getIsCheckmated() { return this.isCheckMated; }
+    public LinkedList<Piece> getCheckingPieces() { return this.checkingPieces; }
 
     public void setIsChecked(boolean checked) { this.isChecked = checked; }
     public void setIsCheckMated(boolean checkMated) { this.isCheckMated = checkMated; }
 
     @Override 
-    public GridSpace[] getAvailableMoves(ChessBoard chessBoard){
-        GridSpace[] availableMoves = new GridSpace[28];
+    public abstract GridSpace[] getAvailableMoves(ChessBoard chessBoard);
+
+        public GridSpace[] getAttackingMoves(ChessBoard chessBoard){
+        GridSpace[] attackingMoves = new GridSpace[28];
         int moveCounter = 0;
         GridSpace currentSpace = null;
 
@@ -33,15 +39,8 @@ public abstract class King extends Piece {
 
         if(ySpacesToCheck > -1){
             currentSpace = chessBoard.getBoard()[ySpacesToCheck][super.getGridX()];
-            
-            if(currentSpace.getCurrentPiece() != null
-            && isValidMove(chessBoard, currentSpace)){
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }else{
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }
+            attackingMoves[moveCounter] = currentSpace;
+            moveCounter += 1;
         }
 
         // CHECK DOWN MOVES
@@ -50,14 +49,8 @@ public abstract class King extends Piece {
         if(ySpacesToCheck < 8){
             currentSpace = chessBoard.getBoard()[ySpacesToCheck][super.getGridX()];
             
-            if(currentSpace.getCurrentPiece() != null
-            && isValidMove(chessBoard, currentSpace)){
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }else{
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }
+            attackingMoves[moveCounter] = currentSpace;
+            moveCounter += 1;
         }
         
         
@@ -66,14 +59,9 @@ public abstract class King extends Piece {
         
         if(xSpacesToCheck > -1){
             currentSpace = chessBoard.getBoard()[super.getGridY()][xSpacesToCheck];
-            if(currentSpace.getCurrentPiece() != null
-            && isValidMove(chessBoard, currentSpace)){
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }else{
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }
+          
+            attackingMoves[moveCounter] = currentSpace;
+            moveCounter += 1;
         }
         
         
@@ -83,14 +71,8 @@ public abstract class King extends Piece {
         if(xSpacesToCheck < 8){
             currentSpace = chessBoard.getBoard()[super.getGridY()][xSpacesToCheck];
             
-            if(currentSpace.getCurrentPiece() != null
-            && isValidMove(chessBoard, currentSpace)){
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }else{
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }
+            attackingMoves[moveCounter] = currentSpace;
+            moveCounter += 1;
         }
             
 
@@ -101,14 +83,8 @@ public abstract class King extends Piece {
         if(xSpacesToCheck < 8 && ySpacesToCheck > -1){
             currentSpace = chessBoard.getBoard()[ySpacesToCheck][xSpacesToCheck];
     
-            if(currentSpace.getCurrentPiece() != null
-            && isValidMove(chessBoard, currentSpace)){
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }else{
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }
+            attackingMoves[moveCounter] = currentSpace;
+            moveCounter += 1;
         }
 
         // CHECK TOP LEFT DIAGONAL
@@ -118,14 +94,9 @@ public abstract class King extends Piece {
         if(xSpacesToCheck > -1 && ySpacesToCheck > -1){
             currentSpace = chessBoard.getBoard()[ySpacesToCheck][xSpacesToCheck];
     
-            if(currentSpace.getCurrentPiece() != null
-            && isValidMove(chessBoard, currentSpace)){
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }else{
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }
+            
+            attackingMoves[moveCounter] = currentSpace;
+            moveCounter += 1;
         }
         
         // CHECK BOTTOM RIGHT DIAGONAL
@@ -135,14 +106,9 @@ public abstract class King extends Piece {
         if(xSpacesToCheck < 8 && ySpacesToCheck < 8){
             currentSpace = chessBoard.getBoard()[ySpacesToCheck][xSpacesToCheck];
     
-            if(currentSpace.getCurrentPiece() != null
-            && isValidMove(chessBoard, currentSpace)){
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }else{
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }
+            
+            attackingMoves[moveCounter] = currentSpace;
+            moveCounter += 1;
         }
         
         // CHECK BOTTOM LEFT DIAGONAL
@@ -152,16 +118,10 @@ public abstract class King extends Piece {
         if(xSpacesToCheck > -1 && ySpacesToCheck < 8){
             currentSpace = chessBoard.getBoard()[ySpacesToCheck][xSpacesToCheck];
     
-            if(currentSpace.getCurrentPiece() != null
-            && isValidMove(chessBoard, currentSpace)){
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }else{
-                availableMoves[moveCounter] = currentSpace;
-                moveCounter += 1;
-            }
+            attackingMoves[moveCounter] = currentSpace;
+            moveCounter += 1;
         }
-        return availableMoves;
+        return attackingMoves;
     }
 
     @Override 

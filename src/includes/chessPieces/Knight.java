@@ -76,6 +76,8 @@ public abstract class Knight extends Piece{
         }
         return availableMoves;
     }
+
+    public GridSpace[] getAttackingMoves(ChessBoard chessBoard){ return this.getAvailableMoves(chessBoard);}
   
     @Override 
     public abstract boolean isValidMove(ChessBoard chessBoard, GridSpace currentSpace);

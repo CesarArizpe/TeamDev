@@ -28,7 +28,7 @@ public class ChessTester extends Application{
 
     public void start(Stage stage) throws FileNotFoundException{
         stage.setTitle("ChessTester.java");
-        stage.getIcons().add(new Image(new FileInputStream(System.getProperty("user.dir") + "\\src\\includes\\sprites\\W_King.png")));
+        stage.getIcons().add(new Image(new FileInputStream(System.getProperty("user.dir") + "\\src\\includes\\sprites\\w_King.png")));
         stage.setResizable(false);
         System.out.println("This is CHESS TESTER");
 

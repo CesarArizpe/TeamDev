@@ -102,3 +102,15 @@ Review the generated documentation after regeneration, and ensure `docs\api\inde
 ## Submission notes
 
 Include the accessible GitHub repository URL in the project report. The report should contain a project summary, UML diagram, screenshots of successful workflows and invalid/boundary tests with expected and observed outcomes, and the required AI-use disclosure. Add your own name/team information and repository URL before submission.
+
+## Running the two chess modes
+
+Use the batch files from the project root (double-click them, or run them from `cmd.exe`):
+
+- `chessApp.bat` compiles the project and launches `App`, the normal two-player chess game.
+- `chessTester.bat` compiles the project and launches `ChessTester`, the free-placement testing board with draggable piece palettes.
+
+Both scripts currently use the JavaFX SDK path from the development setup:
+`C:\Users\Cesar\javafx-sdk-27\lib` and `C:\Users\Cesar\javafx-sdk-27\bin`. If JavaFX is installed elsewhere, edit `JAVAFX_LIB` and `JAVAFX_BIN` in each batch file.
+
+The normal game enables legal move validation, check, checkmate, stalemate, castling, en passant, promotion, insufficient-material draws, the 50-move draw claim, the 75-move automatic draw, and threefold/fivefold repetition. The tester deliberately leaves normal-game rules disabled so positions can be arranged freely.
