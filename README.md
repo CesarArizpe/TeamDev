@@ -59,18 +59,6 @@ src/
         └── SelectionGenerator.java
 ```
 
-## Testing
-Record only tests actually performed. Include steps, expected results, actual results, and pass/fail outcomes in the report.
-
-| Test | Expected result | Actual result / status |
-|---|---|---|
-| Place a piece from selection shelf | Piece appears on selected square | [Fill in after running] |
-| Select a piece | Candidate destinations are highlighted where supported | [Fill in after running] |
-| Make a supported move | Board and piece position update | [Fill in after running] |
-| Capture opposing piece | Captured sprite is removed | [Fill in after running] |
-| Try an invalid/unsupported action | No unintended board change | [Fill in after running] |
-| Test a board edge/corner | Coordinates remain in bounds; no crash | [Fill in after running] |
-
 ## Design and Phase 1 reuse
 The project separates board state (`ChessBoard`), square representation (`GridSpace`), piece behavior (`Piece` and subclasses), and selection/UI interaction (`SelectionManager`, `SelectionGenerator`).
 
