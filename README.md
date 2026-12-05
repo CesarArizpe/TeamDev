@@ -1,116 +1,86 @@
-# Java Chess GUI Prototype
+# ChessApp — JavaFX Chess Board Prototype
 
-## Project overview
+## Project and team
+- **Course:** CS3354 — Java OOP Project, Phase 2
+- **Team members:** [Add all names]
+- **GitHub repository:** [Paste repository URL]
+- **Final branch / commit:** [Add branch and commit hash]
 
-This project is a JavaFX graphical prototype for a two-player chess application. It renders an 8 × 8 board, displays piece sprites, provides selectable white and black piece options, highlights candidate destination squares, and contains a piece hierarchy for the six standard chess piece types. `ChessTester` is the recommended entry point for the current interactive prototype.
+## Overview
+ChessApp is a Java desktop prototype that renders an interactive 8 × 8 chessboard using JavaFX. It includes chess-piece classes, board/grid models, piece sprites, mouse interaction, candidate-move highlighting, and board operations for placing, moving, and capturing pieces. The project builds on the Phase 1 board and piece implementation.
 
-This is a Phase 1 development prototype, not a complete tournament-rules chess engine. The current `ChessTester` setup starts with an empty board so pieces can be placed from the selection shelves. It is intended to support development and demonstration of the board, piece, and interaction classes.
+**Scope:** This repository should be described as a board prototype, not a complete rules-compliant chess engine, unless the final code has been extended and tested to support the missing rules.
+
+## Features present in the source
+- JavaFX rendering of an 8 × 8 board and sprites for both colors.
+- Abstract `Piece` base class and color-specific subclasses for the standard piece types.
+- `ChessBoard` and `GridSpace` classes for board state and square operations.
+- `SelectionManager` and `SelectionGenerator` for selection, mouse interaction, and candidate-move highlighting.
+- Board operations for placing, moving, and capturing pieces.
+- Source Javadoc and generated HTML API documentation under `docs/api/`.
+
+## Limitations
+- The current `ChessTester` entry point starts with an empty board so pieces can be placed from selection shelves.
+- Check, checkmate, stalemate, castling, en passant, pawn promotion, and full king-safety enforcement are not implemented as a complete rules system.
+- Board-level state/display operations do not independently enforce every chess rule.
+- The alternate `App` entry point contains a machine-specific absolute sprite path; test and document the entry point you actually use.
+- Some debugging output remains.
+- [Add other limitations discovered during final verification.]
 
 ## Requirements
+- Windows is recommended because the current scripts and sprite paths use Windows-style paths.
+- JDK 25 (or another JDK compatible with the JavaFX SDK used).
+- JavaFX SDK 27 with `javafx.controls` and `javafx.media`.
 
-- Windows is recommended because the current sprite paths and batch script use Windows-style paths.
-- A JDK compatible with the installed JavaFX SDK (the current project setup uses JDK 25 and JavaFX SDK 27).
-- JavaFX SDK modules `javafx.controls` and `javafx.media` available on the module path. The visible prototype primarily uses JavaFX controls/graphics; the existing batch script includes `javafx.media` as configured in the project.
+## Setup and run
+1. Install a compatible JDK.
+2. Download/extract JavaFX SDK 27.
+3. Open the repository root (the directory containing `src`, `run.bat`, and `chessTester.bat`).
+4. Update the JavaFX SDK path in the relevant `.bat` script for your machine.
+5. Run `chessTester.bat` from the project root. Verify this script is the correct launch path for your final build.
 
-## Run the prototype
-
-1. Install a JDK and download/extract a matching JavaFX SDK.
-2. Open the project root (the directory containing `src` and `chessTester.bat`) in VS Code or a terminal.
-3. Open `chessTester.bat` and update the JavaFX SDK paths if your SDK is not located at `C:\Users\Cesar\javafx-sdk-27`.
-4. Run `chessTester.bat` from File Explorer or a Command Prompt. The script compiles Java files from `src` into `out` and launches `ChessTester`.
-
-The equivalent commands, after adjusting the SDK path, are:
-
-```bat
-if not exist out mkdir out
-dir /s /b src\*.java > sources.txt
-javac --module-path "C:\Users\Cesar\javafx-sdk-27\lib" --add-modules javafx.controls,javafx.media -d out @sources.txt
-java --module-path "C:\Users\Cesar\javafx-sdk-27\lib" --add-modules javafx.controls,javafx.media --enable-native-access=javafx.graphics -Djava.library.path="C:\Users\Cesar\javafx-sdk-27\bin" -cp out ChessTester
-```
-
-Run these commands from the project root so the relative sprite paths resolve. `ChessTester` loads sprites from `src\includes\sprites`. `App` is an alternate experimental entry point and currently contains a machine-specific absolute path; use `ChessTester` for the submitted prototype unless that path has been updated.
+The scripts currently reference a path similar to `C:\Users\Cesar\javafx-sdk-27\lib`. Change it on another machine.
 
 ## Project structure
-
 ```text
 src/
-├── App.java                         # Alternate/experimental JavaFX entry point
-├── ChessTester.java                 # Recommended JavaFX prototype entry point
+├── App.java
+├── ChessTester.java
 └── includes/
     ├── chessBoard/
-    │   ├── ChessBoard.java           # Board state and board operations
-    │   ├── GridSpace.java            # Board square model and JavaFX shapes
-    │   └── ChessBoardTester.java     # Earlier board-testing class
-    ├── chessPieces/
-    │   ├── Piece.java                # Abstract piece base class
-    │   ├── Pawn.java, Rook.java, ... # Shared piece movement implementations
-    │   ├── White*.java, Black*.java  # Color-specific piece classes
-    │   ├── SelectionManager.java     # GUI interaction and move highlighting
-    │   ├── SelectionGenerator.java   # Piece options shown beside the board
-    │   └── Thing.java                # Legacy/experimental UI abstraction
-    └── sprites/                      # White and black piece PNG images
-
-docs/api/index.html                  # HTML API documentation entry point
-docs/api/                            # Class reference pages
+    │   ├── ChessBoard.java
+    │   ├── GridSpace.java
+    │   └── ChessBoardTester.java
+    └── chessPieces/
+        ├── Piece.java
+        ├── Pawn.java, Rook.java, Knight.java, Bishop.java, Queen.java, King.java
+        ├── White*.java / Black*.java
+        ├── SelectionManager.java
+        └── SelectionGenerator.java
 ```
 
-## Implemented prototype features
+## Testing
+Record only tests actually performed. Include steps, expected results, actual results, and pass/fail outcomes in the report.
 
-- JavaFX rendering of an 8 × 8 chessboard.
-- Sprite images for white and black pawns, rooks, knights, bishops, queens, and kings.
-- Shared abstract `Piece` hierarchy and color-specific subclasses.
-- Selection shelf for choosing piece types and colors.
-- Mouse interaction for selecting pieces, showing candidate moves, moving pieces, and capturing opposing pieces in supported workflows.
-- Board state operations for placing pieces, moving pieces, and removing captured-piece display nodes.
-- Optional turn-based interaction flag.
+| Test | Expected result | Actual result / status |
+|---|---|---|
+| Place a piece from selection shelf | Piece appears on selected square | [Fill in after running] |
+| Select a piece | Candidate destinations are highlighted where supported | [Fill in after running] |
+| Make a supported move | Board and piece position update | [Fill in after running] |
+| Capture opposing piece | Captured sprite is removed | [Fill in after running] |
+| Try an invalid/unsupported action | No unintended board change | [Fill in after running] |
+| Test a board edge/corner | Coordinates remain in bounds; no crash | [Fill in after running] |
 
-## Known limitations
+## Design and Phase 1 reuse
+The project separates board state (`ChessBoard`), square representation (`GridSpace`), piece behavior (`Piece` and subclasses), and selection/UI interaction (`SelectionManager`, `SelectionGenerator`).
 
-- The main `ChessTester` board is empty at startup; a standard starting position is not automatically arranged.
-- This is a prototype, and movement/validation should be tested for every piece and edge case before describing the game as fully rules-complete. In particular, verify basic one-square king movement, turn ownership, blocked paths, pawn edge cases, and that invalid moves do not alter board state or switch turns.
-- Check, checkmate, stalemate, castling, en passant, pawn promotion, and king-safety/check restrictions are not implemented as a complete rules system. These are intentionally outside the current prototype scope; pawn behavior on the last rank is not a complete promotion workflow.
-- The board's low-level `addPiece`, `movePiece`, and `capturePiece` methods are state/display operations and do not independently enforce every chess rule. Validation belongs in the calling interaction and piece logic.
-- The `App` entry point uses a hard-coded absolute sprite path. The recommended `ChessTester` entry point uses a project-relative path, but the project should be launched from its root directory.
-- Some debugging output remains in the console, and the project does not currently include a comprehensive automated test suite.
+- **Phase 1 code reused:** [Identify exact Phase 1 classes/methods retained.]
+- **Design improvement in Phase 2:** [Describe a real refactor, the problem it addressed, and how it improved the design.]
 
-## Testing / demonstration checklist
+## Javadoc
+- HTML entry point: [`docs/api/index.html`](docs/api/index.html)
+- To regenerate, update the JavaFX SDK path in `generate-javadoc.bat`, then run it from the repository root.
+- Confirm `docs/api/index.html` opens and matches the final source.
 
-When demonstrating the prototype, record expected and observed results for successful moves and captures as well as invalid/boundary cases. Suggested checks:
-
-1. Place each color and piece type on the board.
-2. Select a piece and confirm candidate destination squares are highlighted.
-3. Make a legal move and verify the piece and board state update.
-4. Capture an opposing piece and verify the captured sprite is removed.
-5. Attempt to move an opponent's piece during the other side's turn.
-6. Test moves outside a piece's movement pattern, blocked sliding-piece paths, friendly-piece destinations, and board-edge pawn moves.
-7. Confirm rejected moves do not change the board state or current turn.
-
-The last checks should be reported as passing only after they have been run; this README does not claim every case is already passing.
-
-## API documentation
-
-Open [`docs/api/index.html`](docs/api/index.html) in a browser for the class reference. Source files also include Javadoc comments for the main model, movement, and interaction classes.
-
-To regenerate official Javadoc on Windows with the JavaFX SDK installed, run this from the project root (adjust the SDK path as needed):
-
-```bat
-javadoc -Xdoclint:none --module-path "C:\Users\Cesar\javafx-sdk-27\lib" --add-modules javafx.controls,javafx.media -sourcepath src -d docs\api src\App.java src\ChessTester.java -subpackages includes.chessBoard:includes.chessPieces
-```
-
-Review the generated documentation after regeneration, and ensure `docs\api\index.html` is included in the submission.
-
-## Submission notes
-
-Include the accessible GitHub repository URL in the project report. The report should contain a project summary, UML diagram, screenshots of successful workflows and invalid/boundary tests with expected and observed outcomes, and the required AI-use disclosure. Add your own name/team information and repository URL before submission.
-
-## Running the two chess modes
-
-Use the batch files from the project root (double-click them, or run them from `cmd.exe`):
-
-- `chessApp.bat` compiles the project and launches `App`, the normal two-player chess game.
-- `chessTester.bat` compiles the project and launches `ChessTester`, the free-placement testing board with draggable piece palettes.
-
-Both scripts currently use the JavaFX SDK path from the development setup:
-`C:\Users\Cesar\javafx-sdk-27\lib` and `C:\Users\Cesar\javafx-sdk-27\bin`. If JavaFX is installed elsewhere, edit `JAVAFX_LIB` and `JAVAFX_BIN` in each batch file.
-
-The normal game enables legal move validation, check, checkmate, stalemate, castling, en passant, promotion, insufficient-material draws, the 50-move draw claim, the 75-move automatic draw, and threefold/fivefold repetition. The tester deliberately leaves normal-game rules disabled so positions can be arranged freely.
+## AI-use disclosure
+AI assistance was used to help prepare/edit submission documentation and discuss code organization. Revise this statement to accurately describe all AI use, including any source-code assistance. The team must review and verify the final materials.
